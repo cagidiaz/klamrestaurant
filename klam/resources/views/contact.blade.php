@@ -18,11 +18,9 @@
             console.error('Error:', error);
         }   
     </script>    
-    {!! htmlScriptTagJsApi([
-        'action' => 'homepage',
-        'callback_then' => 'callbackThen',
-        'callback_catch' => 'callbackCatch'
-    ]) !!}
+    @if(config('recaptcha.api_site_key'))
+        <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.api_site_key') }}"></script>
+    @endif
   
 @endsection
 @section('cssstyle')

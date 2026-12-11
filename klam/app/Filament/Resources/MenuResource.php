@@ -6,9 +6,9 @@ use App\Filament\Resources\MenuResource\Pages;
 use App\Filament\Resources\MenuResource\RelationManagers;
 use App\Models\Menu;
 use Filament\Forms;
-use Filament\Resources\Form;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Forms\Components\{
     Section,
@@ -36,7 +36,7 @@ class MenuResource extends Resource
     protected static ?string $pluralLabel = 'menus';
     protected static ?string $model = Menu::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-collection';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {
@@ -61,7 +61,6 @@ class MenuResource extends Resource
                         ->required(),
                     FileUpload::make('attachment')
                         ->label('Archivo Pdf')
-                        ->image()
                         ->acceptedFileTypes(['application/pdf'])
                         ->maxSize(4024)
                         ->required(),
@@ -90,12 +89,15 @@ class MenuResource extends Resource
             TextColumn::make('name')->label('Título')->searchable(),
             IconColumn::make('status')
                 ->label('Visibilidad')
-                ->trueIcon('heroicon-o-badge-check')
-                ->falseIcon('heroicon-o-x-circle')->sortable(),
+                ->boolean()
+                ->sortable(),
         ])->defaultSort('position', 'asc')
         ->filters([
             Filter::make('status')
                 ->query(fn (Builder $query): Builder => $query->whereNotNull('status')),
+        ])
+        ->actions([
+            Tables\Actions\EditAction::make(),
         ]);
     }
     

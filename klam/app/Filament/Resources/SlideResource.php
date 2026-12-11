@@ -6,9 +6,9 @@ use App\Filament\Resources\SlideResource\Pages;
 use App\Filament\Resources\SlideResource\RelationManagers;
 use App\Models\Slide;
 use Filament\Forms;
-use Filament\Resources\Form;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Forms\Components\{
     Section,
@@ -31,7 +31,7 @@ class SlideResource extends Resource
     protected static ?string $pluralLabel = 'sliders';
     protected static ?string $model = Slide::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-collection';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
     {
@@ -89,12 +89,15 @@ class SlideResource extends Resource
             TextColumn::make('title')->label('Título')->searchable(),
             IconColumn::make('status')
                 ->label('Visibilidad')
-                ->trueIcon('heroicon-o-badge-check')
-                ->falseIcon('heroicon-o-x-circle')->sortable(),
+                ->boolean()
+                ->sortable(),
         ])->defaultSort('position', 'asc')
         ->filters([
             Filter::make('status')
                 ->query(fn (Builder $query): Builder => $query->whereNotNull('status')),
+        ])
+        ->actions([
+            Tables\Actions\EditAction::make(),
         ]);
     }
     

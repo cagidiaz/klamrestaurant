@@ -6,9 +6,9 @@ use App\Filament\Resources\BulletinResource\Pages;
 use App\Filament\Resources\BulletinResource\RelationManagers;
 use App\Models\Bulletin;
 use Filament\Forms;
-use Filament\Resources\Form;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Forms\Components\{
     Section,
@@ -36,7 +36,7 @@ class BulletinResource extends Resource
     protected static ?string $pluralLabel = 'noticias';
     protected static ?string $model = Bulletin::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-collection';
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     
     public static function form(Form $form): Form
     {
@@ -47,14 +47,13 @@ class BulletinResource extends Resource
                     ->schema([
 
                         TextInput::make('name')->label('Título')->required()
-                            ->reactive()
-                            ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state ?? ''))),
                         TextInput::make('slug'),
                         
                         RichEditor::make('text')
                             ->label('Texto')
-                            ->disableAllToolbarButtons()
-                            ->enableToolbarButtons([
+                            ->toolbarButtons([
                                 'bold',
                                 'link',
                                 'codeBlock',
@@ -81,7 +80,7 @@ class BulletinResource extends Resource
                 Section::make('Fecha publicación')
                     ->description('Entra la fecha de publicación')
                     ->schema([
-                        DateTimePicker::make('published_at')->label('Fecha')->withoutSeconds()
+                        DateTimePicker::make('published_at')->label('Fecha')->seconds(false)
                     ])->columns(1),
                 Section::make('SEO')
                     ->description('Entra información sobre el SEO')
@@ -106,12 +105,15 @@ class BulletinResource extends Resource
             TextColumn::make('name')->label('Título')->searchable(),
             IconColumn::make('status')
                 ->label('Visibilidad')
-                ->trueIcon('heroicon-o-badge-check')
-                ->falseIcon('heroicon-o-x-circle')->sortable(),
+                ->boolean()
+                ->sortable(),
         ])->defaultSort('published_at', 'desc')
         ->filters([
             Filter::make('status')
                 ->query(fn (Builder $query): Builder => $query->whereNotNull('status')),
+        ])
+        ->actions([
+            Tables\Actions\EditAction::make(),
         ]);
     }
     

@@ -3,14 +3,14 @@
 namespace App\Filament\Resources\BulletinResource\Pages;
 
 use App\Filament\Resources\BulletinResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateBulletin extends CreateRecord
 {
     use CreateRecord\Concerns\Translatable;
     protected static string $resource = BulletinResource::class;
-    protected function getActions(): array
+    protected function getHeaderActions(): array
     {
         return [
             Actions\LocaleSwitcher::make(),
