@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  @font-face {
+    font-family: 'icomoon';
+    src: url('../../public/fonts/icomoon.eot?auo1x4');
+    src: url('../../public/fonts/icomoon.eot?auo1x4#iefix') format('embedded-opentype'),
+      url('../../public/fonts/icomoon.ttf?auo1x4') format('truetype'),
+      url('../../public/fonts/icomoon.woff?auo1x4') format('woff'),
+      url('../../public/fonts/icomoon.svg?auo1x4#icomoon') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+  }
+
+  [class^="icon-"],
+  [class*=" icon-"] {
+    /* use !important to prevent issues with browser extensions that change fonts */
+    font-family: 'icomoon' !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .icon-sticky-logo:before {
+    content: "\e90b";
+
+  }
+
+  .icon-hamburguer:before {
+    content: "\e90c";
+  }
+
+  .icon-east_FILL0_wght400_GRAD0_opsz48:before {
+    content: "\e90a";
+  }
+
+  .icon-arrow-right:before {
+    content: "\e908";
+
+  }
+
+  .icon-arrow-left:before {
+    content: "\e909";
+
+  }
+
+  .icon-blockquote:before {
+    content: "\e907";
+
+  }
+
+  .icon-logo:before {
+    content: "\e906";
+
+  }
+
+  .icon-Vector-5:before {
+    content: "\e900";
+
+  }
+
+  .icon-Vector-4:before {
+    content: "\e901";
+
+  }
+
+  .icon-Vector-3:before {
+    content: "\e902";
+
+  }
+
+  .icon-Vector-2:before {
+    content: "\e903";
+
+  }
+
+  .icon-Vector-1:before {
+    content: "\e904";
+
+  }
+
+  .icon-Vector:before {
+    content: "\e905";
+
+  }
+
+
+
+
+  .menu-list li:hover figure img {
+    --tw-scale-x: 1.05;
+    --tw-scale-y: 1.05;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+
+}
+
+;

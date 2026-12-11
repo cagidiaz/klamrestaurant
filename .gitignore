@@ -1,0 +1,7 @@
+/db
+/public_html/storage
+.DS_Store
+Thumbs.db
+klam/.env
+klam/bootstrap/cache/*.php
+klam/storage/logs/*.log
