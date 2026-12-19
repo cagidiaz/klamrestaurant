@@ -20,8 +20,7 @@ use Spatie\Sitemap\SitemapGenerator;
 
 Route::get('/generate-sitemap', function () {
     SitemapGenerator::create(config('app.url'))
-        //->writeToFile('/usr/home/marisol-films/web/sitemap.xml');
-        ->writeToFile('/users/jordiverdaguer/Code/klam/public/sitemap.xml');
+        ->writeToFile(public_path('sitemap.xml'));
 });
 Route::group([
     'prefix' => LaravelLocalization::setLocale(),
