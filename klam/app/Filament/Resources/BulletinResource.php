@@ -22,8 +22,8 @@ use Filament\Forms\Components\{
     Toggle
 };
 use Illuminate\Support\Str;
-use Filament\Tables\Filters\{Filter};
-use Filament\Tables\Columns\{TextColumn, ImageColumn, IconColumn};
+use Filament\Tables\Filters\{TernaryFilter};
+use Filament\Tables\Columns\{TextColumn, ImageColumn, ToggleColumn};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Resources\Concerns\Translatable;
@@ -36,7 +36,13 @@ class BulletinResource extends Resource
     protected static ?string $pluralLabel = 'noticias';
     protected static ?string $model = Bulletin::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static ?int $navigationSort = 3;
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::query()->where('status', 1)->count();
+    }
     
     public static function form(Form $form): Form
     {
@@ -103,14 +109,17 @@ class BulletinResource extends Resource
         ->columns([
             ImageColumn::make('imagecover')->label('Imagen')->height(50),
             TextColumn::make('name')->label('Título')->searchable(),
-            IconColumn::make('status')
+            TextColumn::make('published_at')->label('Publicación')->dateTime('d/m/Y H:i')->sortable(),
+            ToggleColumn::make('status')
                 ->label('Visibilidad')
-                ->boolean()
                 ->sortable(),
         ])->defaultSort('published_at', 'desc')
         ->filters([
-            Filter::make('status')
-                ->query(fn (Builder $query): Builder => $query->whereNotNull('status')),
+            TernaryFilter::make('status')
+                ->label('Visibilidad')
+                ->placeholder('Todos')
+                ->trueLabel('Visibles')
+                ->falseLabel('Ocultos'),
         ])
         ->actions([
             Tables\Actions\EditAction::make(),

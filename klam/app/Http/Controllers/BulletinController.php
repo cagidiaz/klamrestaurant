@@ -10,8 +10,11 @@ class BulletinController extends Controller
 {
     public function index(Request $request)
     {
-        $bulletins = Bulletin::query()->where('status', 1)
-            ->orderBy('published_at', 'desc')->paginate(6);
+        $bulletins = Bulletin::query()
+            ->select(['id', 'slug', 'name', 'text', 'imagecover', 'published_at', 'status'])
+            ->where('status', 1)
+            ->orderBy('published_at', 'desc')
+            ->paginate(6);
         
         return view('news', compact('bulletins'));
     }

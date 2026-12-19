@@ -8,9 +8,12 @@
 @section('cssstyle')
 @endsection
 @section('content')
-   @if(App\Models\Slide::query()->where('status',1)->count() > 0)
+   @php
+       $slides = App\Models\Slide::query()->where('status', 1)->orderBy('position', 'asc')->get();
+   @endphp
+   @if($slides->isNotEmpty())
     <ul class="home-slideshow block mb-16 lg:mb-123p @if (!session('success'))  mt-0 ld:mt-100p md:mt-98p @endif">
-        @foreach(App\Models\Slide::query()->where('status',1)->get() as $slide)
+        @foreach($slides as $slide)
         <li>
             <figure class="relative bg-black">
                

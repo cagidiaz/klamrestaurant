@@ -17,8 +17,8 @@ use Filament\Forms\Components\{
     Toggle
 };
 use Illuminate\Support\Str;
-use Filament\Tables\Filters\{Filter};
-use Filament\Tables\Columns\{TextColumn, ImageColumn, IconColumn};
+use Filament\Tables\Filters\{TernaryFilter};
+use Filament\Tables\Columns\{TextColumn, ImageColumn, ToggleColumn};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Resources\Concerns\Translatable;
@@ -31,7 +31,13 @@ class SlideResource extends Resource
     protected static ?string $pluralLabel = 'sliders';
     protected static ?string $model = Slide::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-photo';
+    protected static ?int $navigationSort = 2;
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::query()->where('status', 1)->count();
+    }
 
     public static function form(Form $form): Form
     {
@@ -87,14 +93,18 @@ class SlideResource extends Resource
         ->columns([
             ImageColumn::make('image')->label('Imagen')->height(50),
             TextColumn::make('title')->label('Título')->searchable(),
-            IconColumn::make('status')
+            TextColumn::make('position')->label('Posición')->sortable()->alignCenter(),
+            ToggleColumn::make('status')
                 ->label('Visibilidad')
-                ->boolean()
                 ->sortable(),
         ])->defaultSort('position', 'asc')
+        ->reorderable('position')
         ->filters([
-            Filter::make('status')
-                ->query(fn (Builder $query): Builder => $query->whereNotNull('status')),
+            TernaryFilter::make('status')
+                ->label('Visibilidad')
+                ->placeholder('Todos')
+                ->trueLabel('Visibles')
+                ->falseLabel('Ocultos'),
         ])
         ->actions([
             Tables\Actions\EditAction::make(),
