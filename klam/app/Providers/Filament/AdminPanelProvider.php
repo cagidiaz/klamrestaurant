@@ -30,6 +30,10 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             ->brandName('Klam Restaurant')
+            ->brandLogo(fn (): string => asset('images/logo-klam.svg'))
+            ->darkModeBrandLogo(fn (): string => asset('images/logo-klam-dark.svg'))
+            ->brandLogoHeight('3.5rem')
+            ->favicon(fn (): string => asset('favicon.svg'))
             ->font('DM Sans')
             ->colors([
                 'primary' => Color::Orange,
